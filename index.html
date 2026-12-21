@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KeyExchange: Simulasi Diffie-Hellman</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1><i data-lucide="key-round"></i> KeyExchange</h1>
+  <p>Diffie-Hellman memungkinkan dua pihak membentuk kunci rahasia yang sama lewat jaringan terbuka, tanpa pernah mengirim private key.</p>
+  <div class="summary">
+    <span>Status: <b id="status">Belum dijalankan</b></span>
+    <span>Ringkasan: <b id="summary">p = 23, g = 5</b></span>
+  </div>
+</header>
+<main>
+<form id="form" novalidate>
+  <section class="card">
+    <h2>Parameter publik</h2>
+    <p>p dan g boleh diketahui siapa saja, termasuk penyadap.</p>
+    <div class="two">
+      <label>Bilangan prima (p)<input id="p" inputmode="numeric" value="23"></label>
+      <label>Generator (g)<input id="g" inputmode="numeric" value="5"></label>
+    </div>
+  </section>
+  <div class="two">
+    <section class="card">
+      <h2>Pengguna A</h2>
+      <label>Private key a (rahasia)<input id="a" type="password" inputmode="numeric" value="6" autocomplete="off"></label>
+      <button type="button" data-random="a"><i data-lucide="dices"></i> Acak</button>
+      <button type="button" data-show="a"><i data-lucide="eye"></i> Lihat/sembunyikan</button>
+    </section>
+    <section class="card">
+      <h2>Pengguna B</h2>
+      <label>Private key b (rahasia)<input id="b" type="password" inputmode="numeric" value="15" autocomplete="off"></label>
+      <button type="button" data-random="b"><i data-lucide="dices"></i> Acak</button>
+      <button type="button" data-show="b"><i data-lucide="eye"></i> Lihat/sembunyikan</button>
+    </section>
+  </div>
+  <p id="error" role="alert"></p>
+  <button class="primary"><i data-lucide="play"></i> Jalankan simulasi</button>
+  <button type="button" id="resetBtn"><i data-lucide="rotate-ccw"></i> Reset</button>
+</form>
+
+<section class="card">
+  <h2>Pertukaran kunci</h2>
+  <div class="exchange">
+    <div class="party">A<b id="vizA">?</b></div>
+    <div class="channel" aria-label="Jaringan publik">
+      <span class="packet ab" id="sendA">A</span>
+      <small>jaringan publik</small>
+      <span class="packet ba" id="sendB">B</span>
+    </div>
+    <div class="party">B<b id="vizB">?</b></div>
+  </div>
+  <ol id="steps"></ol>
+</section>
+
+<section class="card">
+  <h2>Hasil simulasi</h2>
+  <dl>
+    <div><dt>Public key A</dt><dd id="rA">-</dd></div>
+    <div><dt>Public key B</dt><dd id="rB">-</dd></div>
+    <div><dt>Shared secret A</dt><dd id="kA">-</dd></div>
+    <div><dt>Shared secret B</dt><dd id="kB">-</dd></div>
+  </dl>
+  <p id="verdict">Jalankan simulasi untuk melihat hasil.</p>
+  <button type="button" id="copy" disabled><i data-lucide="copy"></i> Salin hasil</button>
+</section>
+
+<section class="card">
+  <h2>Riwayat (5 terakhir)</h2>
+  <div class="scroll"><table><thead><tr><th>Tanggal</th><th>p</th><th>g</th><th>A</th><th>B</th><th>Status</th></tr></thead><tbody id="history"></tbody></table></div>
+  <button type="button" id="clear"><i data-lucide="trash-2"></i> Hapus riwayat</button>
+</section>
+
+<p class="warn">Simulasi edukasi, bukan sistem keamanan produksi. Diffie-Hellman hanya mekanisme pertukaran kunci: ia tidak mengenkripsi pesan dan tidak mengautentikasi pengguna, sehingga tanpa autentikasi rentan terhadap serangan man-in-the-middle.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
